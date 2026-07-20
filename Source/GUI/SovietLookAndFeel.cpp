@@ -116,15 +116,15 @@ void SovietLookAndFeel::drawComboBox (juce::Graphics& g, int width, int height, 
 
 juce::Font SovietLookAndFeel::getLabelFont (juce::Label&)
 {
-    return juce::Font (juce::FontOptions (14.0f).withStyle ("Bold"));
+    return juce::Font (juce::Font (14.0f).withStyle ("Bold"));
 }
 
 juce::Font SovietLookAndFeel::getComboBoxFont (juce::ComboBox&)
 {
-    return juce::Font (juce::FontOptions (13.0f));
+    return juce::Font (juce::Font (13.0f));
 }
 
 juce::Font SovietLookAndFeel::getPopupMenuFont()
 {
-    return juce::Font (juce::FontOptions (13.0f));
+    return juce::Font (juce::Font (13.0f));
 }
