@@ -134,7 +134,7 @@ SovietSynthAudioProcessorEditor::makeKnob (const juce::String& paramID, const ju
     k->slider.setTextBoxStyle (juce::Slider::TextBoxBelow, false, 60, 16);
     k->label.setText (cyrillicLabel, juce::dontSendNotification);
     k->label.setJustificationType (juce::Justification::centred);
-    k->label.setFont (juce::Font (juce::FontOptions (11.5f)));
+    k->label.setFont (juce::Font (11.5f));
     k->attachment = std::make_unique<APVTS::SliderAttachment> (processor.apvts, paramID, k->slider);
     return k;
 }
@@ -180,9 +180,9 @@ void SovietSynthAudioProcessorEditor::paint (juce::Graphics& g)
     }
 
     g.setColour (LF::creamLabel);
-    g.setFont (juce::Font (juce::FontOptions (26.0f).withStyle ("Bold")));
+   g.setFont (juce::Font (26.0f, juce::Font::bold));
     g.drawText ("СПУТНИК-1980", title.withTrimmedLeft (56), juce::Justification::centredLeft);
-    g.setFont (juce::Font (juce::FontOptions (12.0f)));
+    g.setFont (juce::Font (12.0f));
     g.drawText ("АНАЛОГОВЫЙ СИНТЕЗАТОР ЗАВОДА \"ГЛАВЗВУКПРОМ\"", title.withTrimmedLeft (56),
                juce::Justification::bottomLeft);
 
@@ -195,7 +195,7 @@ void SovietSynthAudioProcessorEditor::paint (juce::Graphics& g)
         g.setColour (LF::steelLight);
         g.drawRoundedRectangle (b, 5.0f, 1.5f);
         g.setColour (LF::creamLabel);
-        g.setFont (juce::Font (juce::FontOptions (13.0f).withStyle ("Bold")));
+        g.setFont (juce::Font (13.0f, juce::Font::bold));
         g.drawText (caption, b.withHeight (20.0f).translated (0, 4.0f), juce::Justification::centred);
 
         // corner rivets — a small industrial-hardware detail
