@@ -64,7 +64,7 @@ private:
 
     // Effects
     juce::dsp::DelayLine<float> delayLine { 96000 };
-    juce::dsp::Reverb reverb;
+    juce::Reverb reverb;
     float delaySmoothedFeedback = 0.35f;
 
     double currentSampleRate = 44100.0;
