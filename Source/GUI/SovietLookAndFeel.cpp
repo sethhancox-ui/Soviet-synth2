@@ -89,7 +89,7 @@ void SovietLookAndFeel::drawToggleButton (juce::Graphics& g, juce::ToggleButton&
     }
 
     g.setColour (creamLabel);
-    g.setFont (juce::Font (juce::FontOptions (13.0f)));
+     g.setFont (juce::Font (13.0f));
     g.drawText (button.getButtonText(), button.getLocalBounds().withTrimmedLeft ((int) bounds.getHeight() + 6),
                juce::Justification::centredLeft);
 }
@@ -116,12 +116,12 @@ void SovietLookAndFeel::drawComboBox (juce::Graphics& g, int width, int height, 
 
 juce::Font SovietLookAndFeel::getLabelFont (juce::Label&)
 {
-    return juce::Font (juce::Font (14.0f).withStyle ("Bold"));
+    return juce::Font (14.0f, juce::Font::bold);
 }
 
 juce::Font SovietLookAndFeel::getComboBoxFont (juce::ComboBox&)
 {
-    return juce::Font (juce::Font (13.0f));
+      return juce::Font (13.0f);
 }
 
 juce::Font SovietLookAndFeel::getPopupMenuFont()
