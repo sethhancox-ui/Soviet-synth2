@@ -1,0 +1,33 @@
+name: Build Sputnik-1980 (AU + VST3)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-14
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Configure the project
+        run: cmake -B build -G Xcode
+
+      - name: Build (Release)
+        run: cmake --build build --config Release
+
+      - name: Collect the built plugin files
+        run: |
+          mkdir -p artefacts
+          cp -R build/SovietSynth_artefacts/Release/AU/*.component artefacts/ || true
+          cp -R build/SovietSynth_artefacts/Release/VST3/*.vst3 artefacts/ || true
+          cp -R build/SovietSynth_artefacts/Release/Standalone/*.app artefacts/ || true
+
+      - name: Upload build result
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sputnik-1980-macOS
+          path: artefacts/
+          retention-days: 14
